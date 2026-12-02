@@ -1,6 +1,6 @@
 # Android Bug Tracker
 
-A simple Android app for tracking bugs. I wanted something that provides basic issue tracking without the complexity of tools like Jira.
+A small Android app for tracking bugs.
 
 Issues can be created, edited and deleted offline and are synchronized with a local server when a connection becomes available.
 

@@ -13,7 +13,7 @@ data class Issue(
  val createdAt: Long = System.currentTimeMillis(),
  val version: Int = 0, val deleted: Boolean = false,
  val syncState: String = "Pending", val error: String? = null,
- val revision: Long = 0
+ val mutationId: String = UUID.randomUUID().toString(), val revision: Long = 0
 )
 @Dao
 interface IssueDao {
@@ -37,7 +37,7 @@ class IssueRepository(val db: TrackerDatabase) {
  val issues = db.issues().observe()
  suspend fun save(issue: Issue) = db.withTransaction {
  val old = db.issues().get(issue.id)
- db.issues().put(issue.copy(version = old?.version ?: 0, revision = (old?.revision ?: 0) + 1, syncState = "Pending", error = null))
+ db.issues().put(issue.copy(mutationId = UUID.randomUUID().toString(), version = old?.version ?: 0, revision = (old?.revision ?: 0) + 1, syncState = "Pending", error = null))
  }
  suspend fun delete(issue: Issue) = save(issue.copy(deleted = true))
 }

@@ -47,7 +47,7 @@ class TrackerViewModel(app: Application) : AndroidViewModel(app) {
  }
  fun save() {
  val issue = _draft.value ?: return
- if (issue.title.isBlank()) { message.value = "Title is required"; return }
+ validationError(issue.title, issue.description)?.let { message.value = it; return }
  busy.value = true
  viewModelScope.launch(io) {
  try {

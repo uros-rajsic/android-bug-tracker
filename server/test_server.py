@@ -58,6 +58,17 @@ class ServerTest(unittest.TestCase):
             http.shutdown()
             http.server_close()
             thread.join()
+    def test_length_limits(self):
+        self.issue["title"] = "a" * 121
+        with self.assertRaises(ValueError):
+            server.save(self.issue["id"], self.issue)
+        self.issue["title"] = "a" * 120
+        self.issue["description"] = "a" * 4001
+        with self.assertRaises(ValueError):
+            server.save(self.issue["id"], self.issue)
+        self.issue["description"] = "a" * 4000
+        self.assertEqual(server.save(self.issue["id"], self.issue)[0], 200)
+
     def test_invalid_input(self):
         self.issue["title"] = "   "
         with self.assertRaises(ValueError):

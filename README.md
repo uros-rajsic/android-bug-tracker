@@ -20,7 +20,9 @@ Release builds disallow cleartext HTTP and require an HTTPS endpoint for remote 
 The local server has no authentication: use only on a trusted development network.
 
 ## Behavior
-Create, edit and delete work locally. Save schedules network-constrained work;
+Create, edit and delete work locally. Titles are required and limited to 120
+characters; descriptions are limited to 4000. The v1.1 hotfix adds these bounds
+on the client and server to prevent oversized submissions. Save schedules network-constrained work;
 Sync queues the same work manually. Pending work retries connection errors,
 HTTP 408/429 and server errors with exponential backoff starting at 30 seconds.
 Errors 409 and 422 are persistent errors and are excluded from automatic retry.

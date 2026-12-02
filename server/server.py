@@ -27,6 +27,8 @@ def save(identifier, value):
         raise ValueError("Title is required")
     if not isinstance(value.get("description"), str):
         raise ValueError("Description must be text")
+    if len(value["title"]) > 120 or len(value["description"]) > 4000:
+        raise ValueError("Title or description too long")
     if value.get("priority") not in ("Low", "Medium", "High") or value.get("status") not in ("Open", "In progress", "Closed"):
         raise ValueError("Invalid priority or status")
     if type(value.get("version")) is not int or value["version"] < 0 or type(value.get("createdAt")) is not int or type(value.get("deleted")) is not bool:

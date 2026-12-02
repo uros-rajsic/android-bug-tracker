@@ -4,4 +4,10 @@
 local.properties
 **/build/
 *.db
+*.db-shm
+*.db-wal
+*.db-journal
 __pycache__/
+*.pyc
+*.log
+*.tmp

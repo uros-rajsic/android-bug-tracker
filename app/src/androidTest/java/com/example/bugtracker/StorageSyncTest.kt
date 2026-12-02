@@ -7,7 +7,7 @@ import org.junit.Test
 import org.junit.Assert.*
 import org.junit.runner.RunWith
 import retrofit2.Response
-import okhttp3.ResponseBody.Companion.toResponseBody
+import okhttp3.ResponseBody
 import java.io.IOException
 
 @RunWith(AndroidJUnit4::class)
@@ -20,7 +20,7 @@ class StorageSyncTest {
  override suspend fun list(): List<Issue> { if (offline) throw IOException(); return records.values.toList() }
  override suspend fun put(id: String, issue: Issue): Response<Issue> {
  if (offline) throw IOException()
- if (code != 200) return Response.error(code, "{}".toResponseBody())
+ if (code != 200) return Response.error(code, ResponseBody.create(null, "{}"))
  val remote = issue.copy(version = issue.version + 1)
  records[id] = remote
  return Response.success(remote)
@@ -40,6 +40,10 @@ class StorageSyncTest {
  assertEquals("Offline", db.issues().get(issue.id)!!.title)
  repo.save(db.issues().get(issue.id)!!.copy(title = "Edited"))
  api.offline = false
+ api.code = 503
+ assertFalse(Synchronizer(db, api).sync())
+ assertEquals("Pending", db.issues().get(issue.id)!!.syncState)
+ api.code = 200
  assertTrue(Synchronizer(db, api).sync())
  assertEquals("Synchronized", db.issues().get(issue.id)!!.syncState)
  repo.save(db.issues().get(issue.id)!!.copy(title = "Local conflict"))

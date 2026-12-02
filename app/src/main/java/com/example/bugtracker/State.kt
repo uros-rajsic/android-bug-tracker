@@ -22,6 +22,7 @@ fun scheduleSync(context: Context) {
  .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS).build()
  WorkManager.getInstance(context).enqueueUniqueWork("sync", ExistingWorkPolicy.APPEND_OR_REPLACE, work)
 }
+@OptIn(ExperimentalCoroutinesApi::class)
 class TrackerViewModel(app: Application) : AndroidViewModel(app) {
  private val repo = IssueRepository(TrackerDatabase.get(app))
  private val prefs = app.getSharedPreferences("draft", Context.MODE_PRIVATE)

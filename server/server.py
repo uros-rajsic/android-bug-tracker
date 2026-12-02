@@ -7,11 +7,18 @@ from pathlib import Path
 
 DB = Path(__file__).with_name("issues.db")
 
+from contextlib import contextmanager
+
+@contextmanager
 def connect():
     db = sqlite3.connect(DB)
-    db.execute("CREATE TABLE IF NOT EXISTS issues (id TEXT PRIMARY KEY, data TEXT NOT NULL)")
-    db.execute("CREATE TABLE IF NOT EXISTS mutations (id TEXT PRIMARY KEY, data TEXT NOT NULL)")
-    return db
+    try:
+        db.execute("CREATE TABLE IF NOT EXISTS issues (id TEXT PRIMARY KEY, data TEXT NOT NULL)")
+        db.execute("CREATE TABLE IF NOT EXISTS mutations (id TEXT PRIMARY KEY, data TEXT NOT NULL)")
+        with db:
+            yield db
+    finally:
+        db.close()
 
 def save(identifier, value):
     if str(uuid.UUID(identifier)) != identifier or value.get("id") != identifier:
@@ -73,4 +80,4 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print("Bug Tracker listening on port 8000", flush=True)
-    HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
+    HTTPServer(("127.0.0.1", 8000), Handler).serve_forever()

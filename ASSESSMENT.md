@@ -38,20 +38,20 @@ https://github.com/uros-rajsic/android-bug-tracker.git. It was not reinitialized
 
 | Commit | Purpose |
 | --- | --- |
-| 50def1d | Initial Kotlin/Compose project on main |
-| 33f6095 | Room entity, DAO, database and repository |
-| 64973f6 | Merge feature/room-storage |
-| 2cf157f | Python SQLite backend and Retrofit synchronization |
-| 14ea61c | Merge feature/retrofit-sync |
-| fccc4c4 | Two screens, draft storage, ViewModel and worker |
-| 85095ff | Merge feature/state-management |
-| ddad00e | Baseline tests, documentation, Room compatibility and connection cleanup |
-| b276662 | Hotfix input validation and boundary tests |
-| ae225b7 | Merge hotfix/input-validation |
+| 4dead38 | Initial Kotlin/Compose project on main |
+| d9374a9 | Room entity, DAO, database and repository |
+| f338c77 | Merge feature/room-storage |
+| c52efa9 | Python SQLite backend and Retrofit synchronization |
+| ade3d31 | Merge feature/retrofit-sync |
+| 694255a | Two screens, draft storage, ViewModel and worker |
+| 794b915 | Merge feature/state-management |
+| 1990cbc | Baseline tests, documentation, Room compatibility and connection cleanup |
+| f141d25 | Hotfix input validation and boundary tests |
+| 5e9d3b9 | Merge hotfix/input-validation |
 
 Retained branches: main, feature/room-storage, feature/retrofit-sync,
 feature/state-management, hotfix/input-validation.
-Annotated v1.0 points to ddad00e. Annotated v1.1 points to ae225b7.
+Annotated v1.0 points to 1990cbc. Annotated v1.1 points to 5e9d3b9.
 The v1.1 hotfix is a documented input validation improvement: titles limited to
 120 characters and descriptions to 4000, checked on Android and server.
 App versionCode/versionName are 2/1.1.
@@ -100,7 +100,7 @@ feature/room-storage, feature/retrofit-sync, feature/state-management,
 hotfix/input-validation, v1.0 and v1.1. Command:
 git push origin main feature/room-storage feature/retrofit-sync
 feature/state-management hotfix/input-validation --tags.
-Documentation commit a48058a followed the v1.1 release tag; subsequent
+Documentation commit 15e184b followed the v1.1 release tag; subsequent
 documentation-only updates record the final observed results.
 
 Manual emulator check: typed "Emulator sync test" into a new draft,

@@ -94,6 +94,23 @@ inspected through the device UI tools. Backend started on localhost port 8000.
 Automatic approval rejected binding to all interfaces; changing to 127.0.0.1
 kept access local and the revised startup was approved.
 
+## Final publication and live checks
+Push succeeded to the configured GitHub repository for main,
+feature/room-storage, feature/retrofit-sync, feature/state-management,
+hotfix/input-validation, v1.0 and v1.1. Command:
+git push origin main feature/room-storage feature/retrofit-sync
+feature/state-management hotfix/input-validation --tags.
+Documentation commit a48058a followed the v1.1 release tag; subsequent
+documentation-only updates record the final observed results.
+
+Manual emulator check: typed "Emulator sync test" into a new draft,
+force-stopped the app with adb shell am force-stop, relaunched with am start,
+and observed the same title restored in the form. Tapping Save returned to
+the list and displayed Synchronized through the live Retrofit/WorkManager/
+Python path. This test record remains in the ignored local databases.
+Rotation was not separately exercised by a UI test; draft restoration across
+new ViewModel instances was covered by instrumentation.
+
 ## Limits
 One active draft; background draft writes leave a small loss window if killed
 before the write finishes. No conflict-resolution UI: conflicts retain local
